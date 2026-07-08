@@ -7,9 +7,12 @@ load_dotenv()
 
 app = Flask(__name__)
 
-BEDROCK_TOKEN = os.environ["AWS_BEARER_TOKEN_BEDROCK"]
+# Safely fetch the API key to prevent startup crashes if not found
+BEDROCK_TOKEN = os.environ.get("AWS_BEARER_TOKEN_BEDROCK", "")
 REGION = "eu-central-1"
-MODEL_ID = "anthropic.claude-sonnet-4-6-20251101-v1:0"
+
+# Updated to the latest EU inference Sonnet model (Claude Sonnet 5)
+MODEL_ID = "eu.anthropic.claude-sonnet-5"
 ENDPOINT = f"https://bedrock-runtime.{REGION}.amazonaws.com/model/{MODEL_ID}/invoke"
 
 HEADERS = {
@@ -49,11 +52,9 @@ HTML = """
 </html>
 """
 
-
 @app.get("/")
 def index():
     return render_template_string(HTML, region=REGION, model=MODEL_ID)
-
 
 @app.post("/chat")
 def chat():
@@ -82,7 +83,6 @@ def chat():
     except Exception as e:
         return render_template_string(HTML, region=REGION, model=MODEL_ID, error=str(e))
 
-
 @app.post("/api/chat")
 def api_chat():
     body = request.get_json(force=True)
@@ -106,7 +106,6 @@ def api_chat():
         return jsonify({"error": e.response.text}), e.response.status_code
     except Exception as e:
         return jsonify({"error": str(e)}), 500
-
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

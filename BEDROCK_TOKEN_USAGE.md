@@ -82,7 +82,7 @@ import json
 import httpx  # or: import requests
 
 REGION = "eu-central-1"
-MODEL_ID = "anthropic.claude-sonnet-4-6-20251101-v1:0"
+MODEL_ID = "eu.anthropic.claude-sonnet-4-6"
 ENDPOINT = f"https://bedrock-runtime.{REGION}.amazonaws.com/model/{MODEL_ID}/invoke"
 
 bedrock_token = os.environ["AWS_BEARER_TOKEN_BEDROCK"]
@@ -146,7 +146,7 @@ app = FastAPI()
 
 BEDROCK_TOKEN = os.environ["AWS_BEARER_TOKEN_BEDROCK"]
 REGION = "eu-central-1"
-MODEL_ID = "anthropic.claude-sonnet-4-6-20251101-v1:0"
+MODEL_ID = "eu.anthropic.claude-sonnet-5"
 ENDPOINT = f"https://bedrock-runtime.{REGION}.amazonaws.com/model/{MODEL_ID}/invoke"
 
 class ChatRequest(BaseModel):
